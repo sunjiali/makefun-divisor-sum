@@ -15,6 +15,8 @@ def is_prime(n):
     if n < 2:
         return False
     for p in SMALL:
+        if p * p > n:
+            return True
         if n % p == 0:
             return n == p
     d, r = n - 1, 0
@@ -41,7 +43,7 @@ def rho(n):
         return 2
     c = 1
     while True:
-        y, r, q, g = 2, 1, 1, 1
+        y, ys, r, q, g = 2, 2, 1, 1, 1
         while g == 1:
             x = y
             for _ in range(r):
